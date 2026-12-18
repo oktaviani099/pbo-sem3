@@ -1,26 +1,28 @@
 <?php
 
-//panggil file PropertyConstant
-require('./PropertyConstant.php');
+require_once('./Jasa.php');
 
-use Pbo\Marketplace\Produk;
+use Pbo\Marketplace\Jasa;
 
-//object
-$produk = new Produk ();
+$produk = new Jasa();
 
-$produk->setKode('P0001')->setNama('Laptop')->setHarga(10000000)->setStok(5);
+$produk->setKode('P0001')
+       ->setNama('Laptop')
+       ->setHarga(10000000)
+       ->setStok(5);
 
-//hasil
-echo "Produk : ". $produk->getNama(); 
+echo "Produk : " . $produk->getNama();
 echo "<br>";
 
-echo "Harga : ". $produk->getHarga(); 
+echo "Harga : " . $produk->getHarga();
 echo "<br>";
 
-echo "Stok : ". $produk->getStok(); 
+echo "Stok : " . $produk->getStok();
 echo "<br>";
 
-echo "Pajak : ". $produk->pajak() ,"%"; 
-echo "<br>"; 
-echo "<br>";
-echo "Total harga setelah pajak: Rp.". $produk->total(); 
+echo "Pajak : " . $produk->pajak() . "%";
+echo "<br><br>";
+
+echo "Total harga setelah pajak: Rp." . $produk->total();
+
+?>
